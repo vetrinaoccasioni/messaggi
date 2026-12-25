@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messaggi Bisesi Gianluca — Chat gratuita uno a uno in tempo reale</title>
+<meta name="description" content="Messaggi Bisesi Gianluca: la chat gratuita di Gianluca Bisesi. Crea il tuo profilo con nome utente e foto, aggiungi i contatti con nome utente o email e scrivetevi in tempo reale: testo, foto e messaggi vocali, anche effimeri.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Messaggi Bisesi Gianluca — Chat gratuita uno a uno in tempo reale">
+<meta property="og:description" content="Profilo con nome utente, richieste di connessione, chat in tempo reale con foto e vocali, messaggi effimeri e blocco contatti. Gratis con la registrazione con email verificata.">
+<meta property="og:url" content="https://vetrinaoccasioni.github.io/messaggi/">
+<meta property="og:image" content="https://vetrinaoccasioni.github.io/messaggi/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script src="firebase-config.js"></script>
+<script src="otp-config.js"></script>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Messaggi Bisesi Gianluca" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Messaggi Bisesi Gianluca</p>
+  <p class="sottotitolo">La chat gratuita per restare in contatto, in tempo reale</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
+<!-- INSTALLA-APP -->
+<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
+  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
+  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
+  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
+  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
+  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
+</section>
+<script src="installa-app.js"></script>
+
+<main>
+  <h1>Scrivetevi in tempo reale, gratis</h1>
+  <p>Benvenuto su <strong>Messaggi Bisesi Gianluca</strong>: crei il tuo <strong>profilo</strong> con nome, <strong>nome utente</strong> e foto (se vuoi), aggiungi le persone che conosci con il loro <strong>nome utente</strong> o la loro <strong>email registrata</strong> e, quando accettano la tua richiesta, vi scrivete in <strong>tempo reale</strong>: messaggi di testo, <strong>foto</strong> e <strong>messaggi vocali</strong>. Puoi anche rendere i messaggi <strong>effimeri</strong> e <strong>bloccare</strong> chi non vuoi più sentire. È <strong>gratuito</strong>: serve solo la registrazione gratuita con email verificata e il tuo profilo Messaggi.</p>
+
+  <p class="banner-gratuito">GRATUITO — serve solo la registrazione gratuita con email verificata</p>
+
+  <div id="blocco-registrazione" class="blocco-registrazione">
+    <p class="blocco-titolo">È GRATIS: registrati, crea il tuo profilo Messaggi e inizia a scrivere</p>
+    <p>Crea il tuo account gratuito, conferma l'email di verifica e crea il tuo <strong>profilo Messaggi</strong> con il nome utente che preferisci: Messaggi ha la sua rubrica separata, qui trovi solo le persone iscritte a Messaggi. Niente costi, niente abbonamenti.</p>
+    <p id="blocco-extra" class="nota" style="display:none"></p>
+    <p>
+      <a class="pulsante" href="account.html">Registrati gratis</a>
+      <a class="pulsante pulsante-secondario" href="account.html">Accedi</a>
+    </p>
+  </div>
+
+  <div id="area-messaggi" style="display:none">
+    <div class="mio-bar">
+      <span class="avatar grande" id="mio-avatar"></span>
+      <div class="mio-testi">
+        <div class="mio-nome" id="mio-nome"></div>
+        <div class="mio-username" id="mio-username"></div>
+      </div>
+      <button type="button" class="pulsante pulsante-secondario" id="btn-notifiche">🔔 Attiva le notifiche</button>
+      <a class="pulsante pulsante-blu" href="account.html">Il mio profilo</a>
+    </div>
+
+    <div class="app-messaggi">
+      <aside class="colonna-elenco">
+        <div class="blocco-aggiungi">
+          <h3>Aggiungi un contatto</h3>
+          <div class="riga-input">
+            <input type="text" id="input-aggiungi" placeholder="Nome utente o email esatti" autocomplete="off">
+            <button type="button" class="pulsante" id="btn-aggiungi">Aggiungi</button>
+          </div>
+          <p class="nota" style="margin:0.4rem 0 0">Digita il <strong>nome utente</strong> o l'<strong>email registrata</strong> esatti della persona: le invieremo una richiesta e potrete scrivervi solo se la accetta. Per privacy non esistono elenchi pubblici né ricerche parziali.</p>
+          <p id="aggiungi-msg" class="auth-msg" style="display:none"></p>
+        </div>
+
+        <div class="sezione-elenco" id="sezione-richieste" style="display:none">
+          <h3>Richieste di connessione <span class="badge-nonletti" id="richieste-badge" style="display:none">0</span></h3>
+          <div id="elenco-richieste"></div>
+          <div id="elenco-richieste-uscita"></div>
+        </div>
+
+        <div class="elenco-scroll">
+          <div class="sezione-elenco" style="border-bottom:none">
+            <h3>Conversazioni</h3>
+            <div id="elenco-conversazioni"></div>
+            <p class="nota" id="conversazioni-vuote">Ancora nessuna conversazione: aggiungi il tuo primo contatto con il suo nome utente o la sua email.</p>
+          </div>
+          <div class="sezione-elenco" id="sezione-bloccati" style="display:none;border-bottom:none">
+            <h3>Contatti bloccati</h3>
+            <div id="elenco-bloccati"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="chat" id="chat-box">
+        <div class="chat-vuota" id="chat-vuota">
+          <p>💬 Scegli una conversazione dall'elenco,<br>oppure aggiungi un nuovo contatto per iniziare.</p>
+        </div>
+
+        <div id="chat-contenuto" style="display:none;flex:1;flex-direction:column;min-height:0">
+          <div class="chat-header">
+            <button type="button" class="pulsante pulsante-secondario" id="btn-indietro">← Indietro</button>
+            <span class="avatar" id="chat-avatar"></span>
+            <div class="ch-testi">
+              <div class="ch-nome" id="chat-nome"></div>
+              <div class="ch-presenza" id="chat-presenza"></div>
+            </div>
+            <label class="nota" style="margin:0">Messaggi effimeri
+              <select id="select-effimeri">
+                <option value="mai">Mai (restano)</option>
+                <option value="lettura">Dopo la lettura</option>
+                <option value="24ore">Dopo 24 ore</option>
+              </select>
+            </label>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-blocca-chat">Blocca</button>
+          </div>
+
+          <div class="chat-messaggi" id="chat-messaggi"></div>
+
+          <p id="chat-msg" class="auth-msg chat-msg" style="display:none"></p>
+
+          <div class="barra-registrazione" id="barra-registrazione" style="display:none">
+            <span class="rec-dot"></span>
+            <span>Registrazione in corso… <strong id="tempo-registrazione">0:00</strong> (massimo 2 minuti)</span>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-annulla-audio">Annulla</button>
+            <button type="button" class="pulsante" id="btn-invia-audio">Invia vocale</button>
+          </div>
+
+          <div class="bloccato-nota" id="bloccato-nota" style="display:none"></div>
+
+          <div class="composer" id="composer">
+            <button type="button" class="pulsante pulsante-icona" id="btn-foto" title="Invia una foto">📷</button>
+            <input type="file" id="input-foto" accept="image/*" hidden>
+            <textarea id="input-testo" rows="1" placeholder="Scrivi un messaggio…"></textarea>
+            <button type="button" class="pulsante pulsante-icona" id="btn-mic" title="Registra un messaggio vocale">🎤</button>
+            <button type="button" class="pulsante" id="btn-invia">Invia</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="nota" style="text-align:center">I messaggi effimeri spariscono dalla chat secondo l'impostazione scelta, ma chi li riceve può sempre fare uno screenshot: non considerarli un segreto assoluto.</p>
+  </div><!-- /area-messaggi -->
+
+  <h2>Come funziona</h2>
+  <div class="passaggi">
+    <div class="passaggio">
+      <span class="numero">1</span>
+      <p><strong>Registrati gratis</strong> con la tua email, confermala con la verifica e crea il tuo <strong>profilo Messaggi</strong>: nome, nome utente tuo e foto se vuoi.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">2</span>
+      <p><strong>Aggiungi un contatto</strong> digitando il suo <strong>nome utente</strong> o la sua <strong>email registrata</strong>: gli arriva una richiesta di connessione.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">3</span>
+      <p><strong>Si scrive solo se accetta</strong>: con l'accettazione si apre la conversazione e il contatto entra nella tua rubrica. Senza accettazione, niente messaggi.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">4</span>
+      <p><strong>Chat in tempo reale</strong>: testo, foto e messaggi vocali, con le spunte di consegna e lettura, la presenza «online» e i conteggi dei non letti.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">5</span>
+      <p><strong>Tu decidi le regole</strong>: messaggi effimeri (dopo la lettura o dopo 24 ore) e pulsante «Blocca» per chiudere per sempre una conversazione.</p>
+    </div>
+  </div>
+
+  <h2>Buono a sapersi</h2>
+  <div class="passaggi">
+    <div class="passaggio">
+      <p><strong>👥 Una rubrica tutta sua</strong><br>Messaggi ha le sue iscrizioni separate: trovi e vieni trovato solo da chi ha creato un profilo Messaggi. Niente elenchi pubblici: per collegarvi servono nome utente o email esatti, e l'altra persona deve accettare la richiesta.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>⏳ Messaggi effimeri, con onestà</strong><br>Con «dopo la lettura» il messaggio si cancella per tutti pochi secondi dopo che il destinatario lo ha letto; con «dopo 24 ore» si cancella un giorno dopo l'invio. Spariscono dalla chat, ma uno screenshot è sempre possibile: non sono un segreto assoluto.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>🚫 Blocco contatti</strong><br>Chi blocchi non può più inviarti richieste né messaggi e la conversazione si chiude. Puoi sbloccarlo quando vuoi dalla sezione «Contatti bloccati».</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>🔔 Notifiche</strong><br>Con l'app aperta, i nuovi messaggi mostrano i conteggi dei non letti e — se le attivi — le notifiche del browser. Le notifiche che arrivano anche a telefono spento o con l'app chiusa saranno un prossimo passo: serve la chiave del servizio nel pannello Firebase, la attiveremo appena possibile.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>📷 Foto e vocali leggeri</strong><br>Foto e messaggi vocali vengono compressi sul tuo dispositivo prima dell'invio (foto fino a circa 700 KB, vocali fino a 2 minuti), così la chat resta veloce anche con connessioni lente.</p>
+    </div>
+  </div>
+</main>
+
+<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
+<div style="max-width:900px;margin:26px auto;padding:0 16px">
+  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#0a1e3f">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbRevBizPulse 1.1s ease-in-out infinite">Apri il conto</span>
+  </a>
+</div>
+<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>&#8722;50%</strong> e <strong>2&#215;1</strong> per chi va in due. Card <strong>4,99&#8364;/anno</strong>, accredito <strong>gratuito</strong> per le attivit&#224;. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di pi&#249;</span>
+  </a>
+</div>
+<style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
+
+
+<!-- BIGLIETTO DA VISITA SITO PRINCIPALE (regola chiusura pagine 25/12/2026) -->
+<style>
+.bv-box{max-width:900px;margin:26px auto;padding:26px 22px;background:#fff7dd;border:2px solid #f5a300;border-radius:18px;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#1c2b39}
+.bv-box *{box-sizing:border-box}
+.bv-titolo{color:#e67e00;font-weight:800;font-size:1.35rem;letter-spacing:.5px;border-top:2px solid #f5a300;border-bottom:2px solid #f5a300;padding:10px 4px;margin-bottom:16px}
+.bv-testo{font-size:1.08rem;line-height:1.55;margin:0 0 18px}
+.bv-serv{background:#fffdf4;border:1.5px solid #f5a300;border-radius:14px;padding:18px 20px;margin:0 auto 18px;max-width:640px}
+.bv-serv-t{color:#e67e00;font-weight:800;font-size:1.15rem;margin-bottom:10px}
+.bv-serv ul{list-style:none;margin:0;padding:0;text-align:left}
+.bv-serv li{padding:5px 0 5px 30px;position:relative;line-height:1.45}
+.bv-serv li::before{content:"\2714";color:#1e8449;font-weight:900;position:absolute;left:2px}
+.bv-offerta{display:block;color:#dd7e57;font-weight:800;font-size:1.12rem;margin:6px 0}
+.bv-promo{display:block;color:#1e8449;font-weight:800;font-size:1.12rem;margin:6px 0 18px}
+.bv-bottoni{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.bv-wa{display:inline-block;background:#25d366;color:#ffffff;font-weight:800;font-size:1.2rem;padding:15px 34px;border-radius:999px;text-decoration:none}
+.bv-mail{display:inline-block;background:#f5a300;color:#141414;font-weight:700;font-size:1.05rem;padding:15px 26px;border-radius:999px;text-decoration:none}
+</style>
+<div class="bv-box">
+  <div class="bv-titolo">&bull; PREVENTIVO GRATUITO &bull; SITO VETRINA 99&euro;</div>
+  <p class="bv-testo">Creiamo il tuo sito vetrina a <strong>99&euro; una tantum</strong> con 3 email personalizzate incluse, lo colleghiamo alla scheda Google e ai social e lo segnaliamo ai motori di ricerca. Gestione social a 99&euro;/mese, pacchetto completo a 150&euro;/mese.</p>
+  <div class="bv-serv">
+    <div class="bv-serv-t">COSA FACCIAMO PER TE</div>
+    <ul>
+      <li>Sito vetrina professionale con i tuoi servizi e i tuoi contatti</li>
+      <li>Gestione di Facebook e Instagram: post, locandine e sponsorizzate</li>
+      <li>La tua app vetrina e app su misura per la tua attivit&agrave;</li>
+      <li>Email marketing e newsletter ai tuoi clienti</li>
+      <li>Scheda Google e presenza sui motori di ricerca</li>
+    </ul>
+  </div>
+  <span class="bv-offerta">OFFERTA EMAIL MARKETING: 5.000 invii al mese + gestione newsletter a 30&euro;/mese &mdash; valida fino al 31/12/2026</span>
+  <span class="bv-promo">PROMO APP: la tua app vetrina a 249&euro; una tantum</span>
+  <div class="bv-bottoni">
+    <a class="bv-wa" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+    <a class="bv-mail" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a>
+  </div>
+</div>
+
+<footer>
+  <p>Messaggi Bisesi Gianluca — chat gratuita di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p>Sito realizzato da Gianluca Bisesi</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/assistenza-remota/" style="color:#ffb400">Assistenza Remota Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/download/" style="color:#ffb400">Download Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/pc-facile/" style="color:#ffb400">PC Facile Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/video-organizer/" style="color:#ffb400">Video Organizer Bisesi Gianluca</a> &middot;
+<strong style="color:#ffffff">Messaggi Bisesi Gianluca</strong> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script type="module" src="auth.js"></script>
+<script type="module" src="gate.js"></script>
+<script type="module" src="messaggi.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
