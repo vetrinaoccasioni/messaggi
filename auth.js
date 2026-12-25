@@ -28,6 +28,28 @@ if (configurato) {
 }
 export { auth };
 
+// Consenso ai ricontatti (regola ferrea iscrizioni + regola «Registrati con
+// Google» del 25/12/2026): l'autorizzazione data con la casella obbligatoria
+// alla registrazione email, o compresa nel bottone Google (testo accanto al
+// bottone), viene salvata sul documento «utenti»/<uid> \u2014 lo stesso letto dai
+// blocchi di verifica. Scrive solo se il consenso non risulta gi\u00e0 salvato.
+async function salvaConsenso(user, fonte) {
+  if (!db || !user) return;
+  try {
+    const rif = doc(db, "utenti", user.uid);
+    const snap = await getDoc(rif);
+    if (!snap.exists() || snap.data().autorizzazione !== true) {
+      await setDoc(rif, {
+        email: user.email || "",
+        autorizzazione: true,
+        consensoData: new Date().toISOString(),
+        consensoFonte: fonte
+      }, { merge: true });
+    }
+  } catch (e) { /* consenso non salvato: non bloccare mai l'accesso */ }
+}
+
+
 // --- Validazione nome utente (stesse regole di messaggi.js) ---
 // Minuscole, lettere/numeri/punto/trattino basso, da 3 a 20 caratteri,
 // inizia con lettera o numero, niente punti all'inizio/fine né doppi.
@@ -232,6 +254,8 @@ if (boxFuori) {
         const cred = await createUserWithEmailAndPassword(auth,
           document.getElementById("reg-email").value.trim(),
           document.getElementById("reg-password").value);
+        const consEmail = fReg.querySelector('input[name="Autorizzazione_email"]');
+        if (consEmail && consEmail.checked) await salvaConsenso(cred.user, "email");
         try { await sendEmailVerification(cred.user); } catch (e) {}
         messaggio("Registrazione completata! Ti abbiamo inviato un'email di verifica: clicca il link nell'email per attivare l'account. Poi torna qui e crea il tuo profilo Messaggi con il tuo nome utente.", true);
       } catch (e) { messaggio(erroreLeggibile(e), false); }
@@ -251,10 +275,13 @@ if (boxFuori) {
     const bGoogle = document.getElementById("btn-google");
     if (bGoogle) bGoogle.addEventListener("click", async () => {
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        const credG = await signInWithPopup(auth, new GoogleAuthProvider());
+        await salvaConsenso(credG.user, "google");
         messaggio("Accesso con Google effettuato!", true);
       } catch (e) { messaggio(erroreLeggibile(e), false); }
     });
+    const bGoogleReg = document.getElementById("btn-google-reg");
+    if (bGoogleReg) bGoogleReg.addEventListener("click", () => { if (bGoogle) bGoogle.click(); });
 
     const bEsci = document.getElementById("btn-esci");
     if (bEsci) bEsci.addEventListener("click", async () => { await signOut(auth); });
